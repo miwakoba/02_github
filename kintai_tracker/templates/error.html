@@ -1,0 +1,8 @@
+{% extends "base/layout.html" %}
+{% block title %}エラー{% endblock %}
+{% block content %}
+<div class="col-md-6 my-margin-80">
+    <p class="fs-1 text-center">予期せぬエラーが発生しました。</p>
+    <img  class="w-100 my-margin-80" src="{{ url_for('static', filename='img/sorry_w600h450.png') }}" alt="Sorry">
+</div>
+{% endblock %}

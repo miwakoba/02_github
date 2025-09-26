@@ -1,0 +1,28 @@
+{% extends "base/layout.html" %}
+{% block title %}パスワード変更{% endblock %}
+{% block content %}
+<div class="col-md-6 col-lg-4">
+    <div class="card shadow">
+        <form action="{{ url_for('change_pw') }}" method="post" class="card-body d-grid gap-3">
+            
+            <h2 class="mt-4 mb-4 my-card-title">
+                パスワードの変更
+            </h2>
+
+            {% with messages = get_flashed_messages(with_categories=True) %}
+            <!-- FLASH MESSAGE -->
+            {% for category, message in messages %}
+            <div class="form-text text-{{category}} fw-bold" role="alert">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endwith %}
+        
+            <input type="password" name="new_password_1" placeholder="新しいパスワード" autocomplete="off" class="form-control" required>
+            <input type="password" name="new_password_2" placeholder="新しいパスワード（確認用）" autocomplete="off" class="form-control" required>
+            <input type="submit" class="btn btn-primary bg-gradient" value="変更する">
+            <a href="{{ url_for('mypage') }}" class="btn btn-light bg-gradient">戻る</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

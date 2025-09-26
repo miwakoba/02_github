@@ -1,0 +1,13 @@
+# VSCodeの設定ファイル 
+.vscode
+
+# Pythonのコンパイルファイル 
+__pycache__/
+
+# 保存画像
+media/
+
+# バックアップファイル
+backup/
+
+.env

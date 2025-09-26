@@ -1,0 +1,44 @@
+{% extends "base/layout.html" %}
+{% block title %}打刻修正申請{% endblock %}
+{% block content %}
+<div class="col-md-6 col-lg-4">
+    <div class="card shadow">
+        <form action="{{ url_for('correction_request', attendance_id=target_record.id) }}" method="post" class="card-body d-grid gap-3">
+            
+            <h2 class="mt-4 mb-4 my-card-title">
+                打刻修正の申請
+            </h2>
+
+            {% with messages = get_flashed_messages(with_categories=True) %}
+            <!-- FLASH MESSAGE -->
+            {% for category, message in messages %}
+            <div class="form-text text-{{category}} fw-bold" role="alert">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endwith %}
+            <input type="date" name="date" class="form-control" value="{{target_record.work_date}}" disabled>
+            <input name="user_id" value="{{target_record.user_id}}" hidden>
+
+            <div>
+              <label for="corrected_clock_in" class="form-label">修正後の出勤時刻</label>
+              <input type="time" name="corrected_clock_in" class="form-control" required value="{{target_record.clock_in_time}}">
+            </div>
+            <div>
+              <label for="corrected_clock_out" class="form-label">修正後の退勤時刻</label>
+              <input type="time" name="corrected_clock_out" class="form-control" required value="{{target_record.clock_out_time}}">
+            </div>
+        
+            <div>
+              <label for="reason" class="form-label">修正理由</label>
+              <textarea name="reason" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <!-- <input type="password" name="new_password_1" placeholder="新しいパスワード" autocomplete="off" class="form-control" required> -->
+            <!-- <input type="password" name="new_password_2" placeholder="新しいパスワード（確認用）" autocomplete="off" class="form-control" required> -->
+            <input type="submit" class="btn btn-primary bg-gradient" value="この内容で申請する">
+            <a href="{{ url_for('mypage') }}" class="btn btn-light bg-gradient">戻る</a>
+        </form>    
+    </div>    
+</div>    
+{% endblock %}

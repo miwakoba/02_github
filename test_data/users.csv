@@ -1,0 +1,6 @@
+id,email,password,last_name,first_name,is_admin,status,num_of_attendance,is_at_work,failed_attempts,is_locked,locked_until
+1001,taro@example.com,password,管理,太郎,True,active,5,False,0,False,
+1002,hanako@example.com,password,一般,花子,False,active,7,False,0,False,
+1003,jiro@example.com,password,一般,次郎,False,active,10,False,0,False,
+1004,yuki@example.com,password,一般,雪,False,active,3,False,0,False,
+1005,saburo@example.com,password,一般,三郎,False,active,8,False,0,False,
